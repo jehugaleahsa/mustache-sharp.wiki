@@ -1,0 +1,11 @@
+I have a large number of open source projects. Strangely, I don't use any of them at work. Perhaps it is weird, but it takes a lot for me to justify adding a reference to a 3rd-party library. Heck, I don't like referencing .NET libraries if I can help it!
+
+The only day I was asking myself how to best generate emails that get sent out as notifications to the users. In a previous project, I wrote a dumbed-down implementation of mustache#. I actually decided it was better to risk introducing bugs and spend an hour rewriting code than it was to use this library. 
+
+For this new project, I decided the best solution was to create MVC controller actions to generate the HTML. The resulting HTML will be retrieved using `HttpWebRequest` down in the data layer. I can write all the code for creating a view model and rendering it, giving it the same quality as the rest of the HTML I create.
+
+It may seem strange to have a web application call upon itself. A slightly better alternative is to wrap and pass MVC classes down to the data layer. Either way, I get the full power of ASP.NET MVC and Razor. Best of all, I can test what the HTML will look like just by entering a URL.
+
+It seems that every time I start to think I have a reason to use mustache# I think of a better alternative. I am really curious why someone would want to do server-side text generation anymore. In the past, I was using it to do simple mail-merge type work. Curiously, I was able to stop writing that code when I showed the company secretary how to do it using Word.
+
+Many of the people who actually reach out to me seem to be building email marketing tools. For these, people associate arbitrary HTML form fields with placeholders in emails. This concept is old hat by now, so it surprises me that so many company are still trying it (more surprising is that companies don't provide mapping between the HTML form fields and more user-friendly names). If you don't have a working prototype within 2 days, you're company probably won't be around for very long. I am still not sure whether the majority of mustache#'s features are useful in that case. Most of these companies make all their money by stealing from old people anyway, so to hell with them.
